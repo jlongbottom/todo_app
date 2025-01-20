@@ -14,4 +14,13 @@ class TaskTest < ActiveSupport::TestCase
     task = Task.new(title: "Test Task", description: "Test Description")
     assert_equal false, task.completed
   end
+
+  test "should validate description length" do
+    task = Task.new(title: "Test Task", description: "0123456789" * (100))
+    assert_not task.valid?
+    assert_includes task.errors[:description], "too long"
+
+    task.description = "Test Description"
+    assert task.valid?
+  end
 end

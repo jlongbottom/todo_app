@@ -3,7 +3,7 @@ class Task < ApplicationRecord
     
     validates :title, presence: { message: "Title is required" }, length: { maximum: 255 }
   
-    validates :description, length: { maximum: 1000 }, allow_blank: true
+    validates :description, length: { maximum: 1000, message: "too long" }, allow_blank: true
   
     validates :completed, inclusion: { in: [true, false] }
 end
