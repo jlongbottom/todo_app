@@ -7,8 +7,13 @@ module Mutations
     field :task, Types::TaskType, null: false
 
     def resolve(title:, description: nil, completed: false)
-      task = Task.create!(title: title, description: description, completed: completed)
-      { task: task }
+      task = Task.new(title: title, description: description, completed: completed)
+
+      if task.save
+        { task: task, errors: [] }
+      else
+        { task: nil, errors: task.errors.full_messages }
+      end
     end
   end
 end
