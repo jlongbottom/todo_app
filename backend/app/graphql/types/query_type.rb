@@ -21,10 +21,19 @@ module Types
     # Add root-level fields here.
     # They will be entry points for queries on your schema.
 
-    # TODO: add a field to fetch all tasks
+    # Fetch all tasks
     field :tasks, [Types::TaskType], null: false, description: "Fetch all tasks"
     def tasks
       Task.all
+    end
+
+    # Fetch a task by ID
+    field :task, Types::TaskType, null: false, description: "Fetch a task by ID" do
+      argument :id, ID, required: true, description: "ID of the task"
+    end
+
+    def task(id:)
+      Task.find(id)
     end
   end
 end
