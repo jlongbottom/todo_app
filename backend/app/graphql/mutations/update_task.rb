@@ -8,12 +8,12 @@ module Mutations
     argument :completed, Boolean, required: false
 
     field :task, Types::TaskType, null: true
-    field :errors, [String], null: false
+    field :errors, [ String ], null: false
 
     def resolve(id:, title: nil, description: nil, completed: nil)
       task = Task.find_by(id: id)
       if task.nil?
-        return { task: nil, errors: ["Task not found"] }
+        return { task: nil, errors: [ "Task not found" ] }
       end
 
       if task.update(title: title, description: description, completed: completed)
@@ -24,4 +24,3 @@ module Mutations
     end
   end
 end
-

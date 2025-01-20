@@ -5,7 +5,7 @@ class TaskTest < ActiveSupport::TestCase
     task = Task.new
     assert_not task.valid?
     assert_includes task.errors[:title], "Title is required"
-    
+
     task.title = "Test Task"
     assert task.valid?
   end
