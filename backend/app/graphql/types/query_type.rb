@@ -18,9 +18,6 @@ module Types
       ids.map { |id| context.schema.object_from_id(id, context) }
     end
 
-    # Add root-level fields here.
-    # They will be entry points for queries on your schema.
-
     # Fetch all tasks
     field :tasks, [Types::TaskType], null: false, description: "Fetch all tasks"
     def tasks
@@ -34,6 +31,15 @@ module Types
 
     def task(id:)
       Task.find(id)
+    end
+
+    # Fetch tasks by completed status
+    field :tasks_by_completed_status, [Types::TaskType], null: false, description: "Fetch tasks by completed status" do
+      argument :completed, Boolean, required: true, description: "Completed status"
+    end
+
+    def tasks_by_completed_status(completed:)
+      Task.where(completed: completed)
     end
   end
 end

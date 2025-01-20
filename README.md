@@ -4,6 +4,7 @@
 
 ```
 cd backend
+bundle install
 rails server
 ```
 
